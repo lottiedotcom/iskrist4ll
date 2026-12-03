@@ -223,9 +223,17 @@
                 <span>untitled - notepad</span>
                 <button class="close-btn" onclick="closeWindow('window-notepad')">X</button>
             </div>
+            <div class="notepad-toolbar">
+                <button type="button" id="notepad-save-btn" class="notepad-tool-btn">Save</button>
+                <button type="button" id="notepad-copy-btn" class="notepad-tool-btn">Copy</button>
+                <button type="button" id="notepad-clear-btn" class="notepad-tool-btn">Clear</button>
+            </div>
             <div class="window-content no-padding notepad-wrapper">
                 <textarea id="notepad-textarea" class="notepad-area" placeholder="Type here..."></textarea>
                 <div id="notepad-secret-toast" class="hidden"></div>
+                <div class="notepad-footer">
+                    <span id="notepad-word-count">0 words • 0 chars</span>
+                </div>
             </div>
         </div>
 
