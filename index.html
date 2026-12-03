@@ -29,14 +29,8 @@
         </div>
     </div>
 
-    <!-- Main Desktop Environment -->
     <div id="desktop" class="hidden">
-        
-        <!-- ========================================== -->
-        <!-- 🛑 EDIT SALES & ALERTS RIGHT HERE 🛑 -->
-        <!-- ========================================== -->
 
-        <!-- 1. SCROLLING MARQUEE TEXT -->
         <div id="news-marquee">
             <div class="marquee-content">
                 <span>❄️ Limited offer - 20% off for 30 days!</span>
@@ -46,7 +40,6 @@
             </div>
         </div>
 
-        <!-- 2. SYSTEM ALERT POP-UP TEXT -->
         <div id="system-alert" class="window hidden">
             <div class="title-bar">
                 <span>🌀 Alert 🌀</span>
@@ -60,10 +53,6 @@
             </div>
         </div>
 
-        <!-- ========================================== -->
-        <!-- ========================================== -->
-
-        <!-- FOLDER SWITCHER BAR -->
         <div class="folder-bar" role="tablist" aria-label="Folders">
             <button type="button" class="folder-btn active" data-folder="18plus" onclick="switchFolder('18plus')">
                 <img src="https://win98icons.alexmeub.com/icons/png/directory_closed-4.png" alt="" class="folder-mini-icon">
@@ -78,10 +67,8 @@
             </button>
         </div>
 
-        <!-- DESKTOP ICONS -->
         <div class="desktop-icons-container">
-            
-            <!-- 18+ FOLDER ITEMS -->
+
             <div class="icon" data-category="18plus" onclick="window.open('https://onlyfans.com/iskrist4ll', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/camera3_vid-4.png" class="icon-img" alt="OnlyFans">
                 <span>onlyfans</span>
@@ -122,7 +109,6 @@
                 <span>the hub</span>
             </div>
 
-            <!-- ABOUT & EXTRAS FOLDER ITEMS -->
             <div class="icon" data-category="extras" onclick="window.open('https://listography.com/svetasliva?m=6404158689', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/notepad_file-0.png" class="icon-img" alt="Listography">
                 <span>my lists</span>
@@ -147,7 +133,7 @@
                 <img src="https://win98icons.alexmeub.com/icons/png/joystick-0.png" class="icon-img" alt="Mini Game">
                 <span>jump_game 🎮</span>
             </div>
-            
+
             <div class="icon" data-category="extras" onclick="openWindow('window-draw')">
                 <img src="https://win98icons.alexmeub.com/icons/png/paint_file-2.png" class="icon-img" alt="Draw for me">
                 <span>send anon doodles here! 🖍️</span>
@@ -155,7 +141,6 @@
 
         </div>
 
-        <!-- THE DRAGGABLE POLAROID WIDGET -->
         <div id="polaroid-widget" class="polaroid-small">
             <div class="cute-tape"></div>
             <button id="resize-polaroid-btn">⤢</button>
@@ -163,14 +148,12 @@
             <p class="polaroid-caption">♡ recent doodle ♡</p>
         </div>
 
-        <!-- Taskbar -->
         <div id="taskbar">
             <div id="start-btn">
                 <img src="https://win98icons.alexmeub.com/icons/png/windows_slanted-1.png" alt="Start" id="start-logo">
                 <span>start</span>
             </div>
-            
-            <!-- Visitor Counter added above the clock -->
+
             <a href="https://88x31.lol" style="margin-left: auto; margin-right: 15px; display: flex; align-items: center;">
               <img src="https://88x31.lol/counter8.gif" alt="88x31 - Visitor counter" width="88" height="31" />
             </a>
@@ -178,7 +161,6 @@
             <div id="clock">12:00 PM</div>
         </div>
 
-        <!-- Start Menu -->
         <div id="start-menu" class="hidden">
             <div class="start-header">
                 <img src="pfp.jpg" alt="sveta">
@@ -192,7 +174,6 @@
             </div>
         </div>
 
-        <!-- WINDOW: About -->
         <div class="window hidden" id="window-about">
             <div class="title-bar drag-handle">
                 <span>about_me.exe</span>
@@ -213,7 +194,6 @@
             </div>
         </div>
 
-        <!-- WINDOW: Drawing Board -->
         <div class="window hidden" id="window-draw" style="width: 320px;">
             <div class="title-bar drag-handle">
                 <span>draw me sumthing</span>
@@ -231,7 +211,6 @@
             </div>
         </div>
 
-        <!-- WINDOW: Interactive Notepad -->
         <div class="window hidden" id="window-notepad">
             <div class="title-bar drag-handle">
                 <span>untitled - notepad</span>
@@ -242,7 +221,6 @@
             </div>
         </div>
 
-        <!-- WINDOW: Secret Pop-Up Window -->
         <div class="window hidden" id="window-secret">
             <div class="title-bar drag-handle">
                 <span>secret.exe</span>
@@ -254,7 +232,6 @@
             </div>
         </div>
 
-        <!-- WINDOW: Vertical Bouncing Game -->
         <div class="window hidden" id="window-game" style="width: 320px; height: 420px;">
             <div class="title-bar drag-handle">
                 <span>jump_game.exe</span>
@@ -262,20 +239,17 @@
             </div>
             <div class="window-content no-padding" style="position: relative; overflow: hidden; background: #EEF2F5;">
                 <div id="game-container">
-                    <!-- UI Overlay -->
                     <div id="game-ui">
                         <div id="health-bar"></div>
                         <div id="score-display">Score: 0</div>
                     </div>
-                    
+
                     <div id="start-overlay" class="hidden">Tap to Start!</div>
-                    
-                    <!-- Game Elements -->
+
                     <div id="items-container"></div>
                     <div id="platforms-container"></div>
                     <div id="game-player-el" class="game-player"></div>
-                    
-                    <!-- Game Over Screen with High Score -->
+
                     <div id="game-over-screen" class="hidden">
                         <h2>Game Over</h2>
                         <p id="game-over-msg">You fell into the abyss!</p>
@@ -286,7 +260,6 @@
             </div>
         </div>
 
-        <!-- Liminal Error Message -->
         <div class="window hidden" id="error-message">
             <div class="title-bar drag-handle">
                 <span>Alert</span>
@@ -300,15 +273,11 @@
 
     </div>
 
-    <!-- Screensaver -->
     <div id="screensaver" class="hidden">
         <img src="sv.gif" id="bounce-logo" alt="screensaver">
     </div>
 
-    <!-- Click Sound -->
     <audio id="ui-click-sound" src="ui.mp3" preload="auto"></audio>
-    
-    <!-- Game Background Music -->
     <audio id="game-bgm" src="gg.m4a" loop preload="auto"></audio>
 
     <script src="script.js"></script>
