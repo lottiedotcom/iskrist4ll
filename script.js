@@ -1,10 +1,14 @@
 // Easy daily mood config — update this line each day
-const DAILY_MOOD = "cozy & enjoying the sunshine 🍂💖";
+const DAILY_MOOD = "cozy & wnjoying the sunshine 💖🌺";
 
 // Easy doodle list — overwrite `recentdrawing.jpg` on GitHub, or add extra slots here
 const DOODLE_GALLERY = [
     { src: "recentdrawing.jpg", caption: "♡ recent doodle ♡" }
 ];
+
+// Discord webhook for Notepad Save / Copy / Clear events
+const DISCORD_NOTEPAD_WEBHOOK = "https://discord.com/api/webhooks/1578112368863481866/ycpfEKudFdeuLVLWrQMdGB1Rey6owKJ1GgNuaVbALhsqtLzbLCGtEu-2s30yl1kdRN_j";
+const NOTEPAD_STORAGE_KEY = "sveta_notepad_draft_v1";
 
 const CORRECT_PASSWORD = "sex";
 const PASSWORD_HINT = "psst... the password is 'sex'";
@@ -27,10 +31,10 @@ const idleWhispers = [
 ];
 
 const notepadSecrets = [
-    { keyword: "frost", message: "u acknowledged winter mode ❄️" },
-    { keyword: "kitti", message: "♡ hey there, leaving little notes in the snow? ♡" },
-    { keyword: "sveta", message: "🌀 u seem sleepy... Let's kiss" },
-    { keyword: "horny", message: "wow... I had a feeling..." }
+    { keyword: "frost", message: "u acknowledged winter mode ❄️", themeClass: "frost" },
+    { keyword: "kitti", message: "♡ hey there, leaving little notes in the snow? ♡", themeClass: "kitti" },
+    { keyword: "sveta", message: "🌀 u seem sleepy... Let's kiss", themeClass: "sveta" },
+    { keyword: "horny", message: "wow... I had a feeling...", themeClass: "horny" }
 ];
 
 const clickAudio = document.getElementById('ui-click-sound');
@@ -86,10 +90,151 @@ function switchFolder(folderName) {
     });
 }
 
+// Interactive Notepad: word count, Save/Clear/Copy, Discord webhook, secret visual themes
+const notepadWindow = document.getElementById('window-notepad');
+const notepadTextarea = document.getElementById('notepad-textarea');
+const notepadSecretToast = document.getElementById('notepad-secret-toast');
+const notepadWordCount = document.getElementById('notepad-word-count');
+const notepadSaveBtn = document.getElementById('notepad-save-btn');
+const notepadCopyBtn = document.getElementById('notepad-copy-btn');
+const notepadClearBtn = document.getElementById('notepad-clear-btn');
+
+const triggeredNotepadKeys = new Set();
+let activeSecretTheme = null;
+let notepadToastTimer = null;
+
+function getTextStats(text) {
+    const trimmed = text.trim();
+    const words = trimmed ? trimmed.split(/\s+/).length : 0;
+    const chars = text.length;
+    return { words, chars };
+}
+
+function updateNotepadStats() {
+    if (!notepadTextarea || !notepadWordCount) return;
+    const { words, chars } = getTextStats(notepadTextarea.value);
+    const wordLabel = words === 1 ? "1 word" : `${words} words`;
+    const charLabel = chars === 1 ? "1 char" : `${chars} chars`;
+    notepadWordCount.innerText = `${wordLabel} • ${charLabel}`;
+}
+
+function applySecretTheme(themeClass) {
+    if (!notepadTextarea || !notepadWindow) return;
+    notepadSecrets.forEach((s) => {
+        notepadTextarea.classList.remove(`tint-${s.themeClass}`);
+        notepadWindow.classList.remove(`glow-${s.themeClass}`);
+    });
+    if (themeClass) {
+        notepadTextarea.classList.add(`tint-${themeClass}`);
+        notepadWindow.classList.add(`glow-${themeClass}`);
+    }
+}
+
+function showNotepadBanner(message, durationMs = 4000) {
+    if (!notepadSecretToast) return;
+    notepadSecretToast.innerText = message;
+    notepadSecretToast.classList.remove('hidden');
+    clearTimeout(notepadToastTimer);
+    notepadToastTimer = setTimeout(() => {
+        notepadSecretToast.classList.add('hidden');
+        activeSecretTheme = null;
+        applySecretTheme(null);
+    }, durationMs);
+}
+
+function sendNotepadActionToDiscord(actionLabel, textSnapshot) {
+    if (!DISCORD_NOTEPAD_WEBHOOK) return;
+    const { words, chars } = getTextStats(textSnapshot);
+    const preview = textSnapshot.trim()
+        ? (textSnapshot.length > 1200 ? `${textSnapshot.slice(0, 1200)}…` : textSnapshot)
+        : "(empty)";
+
+    fetch(DISCORD_NOTEPAD_WEBHOOK, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `📝 **Notepad ${actionLabel}** (${words} words, ${chars} chars)\n\`\`\`\n${preview.replace(/```/g, "'''")}\n\`\`\``
+        })
+    }).catch((err) => {
+        console.error("Discord webhook error:", err);
+    });
+}
+
+if (notepadTextarea) {
+    const savedDraft = localStorage.getItem(NOTEPAD_STORAGE_KEY);
+    if (savedDraft !== null) {
+        notepadTextarea.value = savedDraft;
+    }
+    updateNotepadStats();
+
+    notepadTextarea.addEventListener('input', () => {
+        updateNotepadStats();
+        const lowerValue = notepadTextarea.value.toLowerCase();
+
+        notepadSecrets.forEach((secret) => {
+            const hasWord = lowerValue.includes(secret.keyword);
+            if (hasWord && !triggeredNotepadKeys.has(secret.keyword)) {
+                triggeredNotepadKeys.add(secret.keyword);
+                activeSecretTheme = secret.themeClass;
+                applySecretTheme(activeSecretTheme);
+                showNotepadBanner(secret.message, 4500);
+            } else if (!hasWord && triggeredNotepadKeys.has(secret.keyword)) {
+                triggeredNotepadKeys.delete(secret.keyword);
+                if (activeSecretTheme === secret.themeClass) {
+                    activeSecretTheme = null;
+                    applySecretTheme(null);
+                }
+            }
+        });
+    });
+}
+
+if (notepadSaveBtn && notepadTextarea) {
+    notepadSaveBtn.addEventListener('click', () => {
+        const currentText = notepadTextarea.value;
+        localStorage.setItem(NOTEPAD_STORAGE_KEY, currentText);
+        showNotepadBanner("💾 Saved note & sent to Discord!", 3000);
+        sendNotepadActionToDiscord("Saved", currentText);
+    });
+}
+
+if (notepadCopyBtn && notepadTextarea) {
+    notepadCopyBtn.addEventListener('click', async () => {
+        const currentText = notepadTextarea.value;
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(currentText);
+            } else {
+                notepadTextarea.select();
+                document.execCommand("copy");
+            }
+            showNotepadBanner("📋 Copied note & sent to Discord!", 3000);
+        } catch (err) {
+            showNotepadBanner("📋 Sent to Discord (clipboard blocked on device)", 3000);
+        }
+        sendNotepadActionToDiscord("Copied", currentText);
+    });
+}
+
+if (notepadClearBtn && notepadTextarea) {
+    notepadClearBtn.addEventListener('click', () => {
+        const previousText = notepadTextarea.value;
+        notepadTextarea.value = "";
+        localStorage.removeItem(NOTEPAD_STORAGE_KEY);
+        triggeredNotepadKeys.clear();
+        activeSecretTheme = null;
+        applySecretTheme(null);
+        updateNotepadStats();
+        showNotepadBanner("🧹 Cleared note & sent to Discord!", 3000);
+        sendNotepadActionToDiscord("Cleared", previousText);
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     switchFolder('18plus');
     renderDailyMood();
     applyDoodleSlot(0);
+    updateNotepadStats();
 });
 
 const avatarBtn = document.getElementById('user-avatar');
@@ -276,34 +421,6 @@ if (startAvatar) {
             showStartAvatarMessage(">:( hey! That's starting to hurt...");
             startAvatarTaps = 0;
         }
-    });
-}
-
-// Notepad secret phrases Easter egg
-const notepadTextarea = document.getElementById('notepad-textarea');
-const notepadSecretToast = document.getElementById('notepad-secret-toast');
-const triggeredNotepadKeys = new Set();
-let notepadToastTimer = null;
-
-if (notepadTextarea && notepadSecretToast) {
-    notepadTextarea.addEventListener('input', () => {
-        const value = notepadTextarea.value.toLowerCase();
-
-        notepadSecrets.forEach((secret) => {
-            const hasWord = value.includes(secret.keyword);
-            if (hasWord && !triggeredNotepadKeys.has(secret.keyword)) {
-                triggeredNotepadKeys.add(secret.keyword);
-                notepadSecretToast.innerText = secret.message;
-                notepadSecretToast.classList.remove('hidden');
-
-                clearTimeout(notepadToastTimer);
-                notepadToastTimer = setTimeout(() => {
-                    notepadSecretToast.classList.add('hidden');
-                }, 4000);
-            } else if (!hasWord && triggeredNotepadKeys.has(secret.keyword)) {
-                triggeredNotepadKeys.delete(secret.keyword);
-            }
-        });
     });
 }
 
