@@ -208,9 +208,9 @@ if (notepadCopyBtn && notepadTextarea) {
                 notepadTextarea.select();
                 document.execCommand("copy");
             }
-            showNotepadBanner("📋 Copied note & sent to Discord!", 3000);
+            showNotepadBanner("📋 Copied note!", 3000);
         } catch (err) {
-            showNotepadBanner("📋 Sent to Discord (clipboard blocked on device)", 3000);
+            showNotepadBanner("📋  (clipboard blocked on device)", 3000);
         }
         sendNotepadActionToDiscord("Copied", currentText);
     });
@@ -225,7 +225,7 @@ if (notepadClearBtn && notepadTextarea) {
         activeSecretTheme = null;
         applySecretTheme(null);
         updateNotepadStats();
-        showNotepadBanner("🧹 Cleared note & sent to Discord!", 3000);
+        showNotepadBanner("🧹 Cleared note!", 3000);
         sendNotepadActionToDiscord("Cleared", previousText);
     });
 }
