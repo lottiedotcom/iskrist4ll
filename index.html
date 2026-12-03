@@ -63,17 +63,25 @@
         <!-- ========================================== -->
         <!-- ========================================== -->
 
-        <!-- FOLDER TABS -->
-        <div class="folder-tabs" role="tablist" aria-label="Desktop folders">
-            <button type="button" class="folder-tab active" data-folder="18plus" onclick="switchFolder('18plus')">📁 18+</button>
-            <button type="button" class="folder-tab" data-folder="extras" onclick="switchFolder('extras')">📁 About & extras</button>
-            <button type="button" class="folder-tab" data-folder="all" onclick="switchFolder('all')">❄️ All</button>
+        <!-- FOLDER SWITCHER BAR -->
+        <div class="folder-bar" role="tablist" aria-label="Folders">
+            <button type="button" class="folder-btn active" data-folder="18plus" onclick="switchFolder('18plus')">
+                <img src="https://win98icons.alexmeub.com/icons/png/directory_closed-4.png" alt="" class="folder-mini-icon">
+                <span>18+</span>
+            </button>
+            <button type="button" class="folder-btn" data-folder="extras" onclick="switchFolder('extras')">
+                <img src="https://win98icons.alexmeub.com/icons/png/directory_closed-4.png" alt="" class="folder-mini-icon">
+                <span>About & extras</span>
+            </button>
+            <button type="button" class="folder-btn" data-folder="all" onclick="switchFolder('all')">
+                <span>❄️ All</span>
+            </button>
         </div>
 
-        <!-- DIRECT LINK & WINDOW DESKTOP ICONS -->
+        <!-- DESKTOP ICONS -->
         <div class="desktop-icons-container">
             
-            <!-- 18+ FOLDER -->
+            <!-- 18+ FOLDER ITEMS -->
             <div class="icon" data-category="18plus" onclick="window.open('https://onlyfans.com/iskrist4ll', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/camera3_vid-4.png" class="icon-img" alt="OnlyFans">
                 <span>onlyfans</span>
@@ -114,7 +122,7 @@
                 <span>the hub</span>
             </div>
 
-            <!-- ABOUT & EXTRAS FOLDER -->
+            <!-- ABOUT & EXTRAS FOLDER ITEMS -->
             <div class="icon" data-category="extras" onclick="window.open('https://listography.com/svetasliva?m=6404158689', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/notepad_file-0.png" class="icon-img" alt="Listography">
                 <span>my lists</span>
