@@ -19,7 +19,7 @@
             <img src="pfp.jpg" id="user-avatar" alt="Kittens Avatar" title="Click for password hint">
             <div class="login-info">
                 <h2>Welcome to svetas page! 18+ only</h2>
-                <p style="font-size: 11px; color: #ff6699; margin-bottom: 8px;">⚠ Contains 18+ Content. Enter password to verify.</p>
+                <p style="font-size: 11px; color: #5B7685; margin-bottom: 8px;">⚠ Contains 18+ Content. Enter password to verify.</p>
                 <div class="input-group">
                     <input type="password" id="password-input" placeholder="Type the passcode here, click the pfp!">
                     <button id="login-btn">➔</button>
@@ -51,7 +51,7 @@ NE WORD SEARCH COMING OUT!!!
                 <button class="close-btn" onclick="document.getElementById('system-alert').classList.add('hidden')">X</button>
             </div>
             <div class="window-content center-content">
-                <p style="text-align: center; margin-bottom: 15px; font-weight: bold; color: #8b6b88;">
+                <p style="text-align: center; margin-bottom: 15px; font-weight: bold; color: #1F3A3D;">
                    💢 EXCLUSIVE DROP THIS SATURDAY  <br><br> hand stitched, heavily scented NSFW word search books dropping Saturday
                 </p>
                 <button class="xp-button" onclick="document.getElementById('system-alert').classList.add('hidden')">Got it!</button>
@@ -198,18 +198,18 @@ NE WORD SEARCH COMING OUT!!!
         <!-- WINDOW: Drawing Board -->
         <div class="window hidden" id="window-draw" style="width: 320px;">
             <div class="title-bar drag-handle">
-            <span>draw me sumthing</span>
+                <span>draw me sumthing</span>
                 <button class="close-btn" onclick="closeWindow('window-draw')">X</button>
             </div>
             <div class="window-content center-content">
-                <p style="font-size: 11px; margin-bottom: 8px;">Leave me a cute doodle!</p>
-                <canvas id="doodle-canvas" width="280" height="200" style="border: 2px inset #dfdfdf; background: white; cursor: crosshair; touch-action: none;"></canvas>
+                <p style="font-size: 11px; margin-bottom: 8px; color: #1F3A3D;">Leave me a cute doodle!</p>
+                <canvas id="doodle-canvas" width="280" height="200" style="border: 2px inset #93AEBF; background: #EEF2F5; cursor: crosshair; touch-action: none;"></canvas>
                 <div style="display: flex; gap: 8px; margin-top: 8px; justify-content: center; align-items: center;">
-                    <input type="color" id="brush-color" value="#ff6699" style="width: 25px; height: 25px; padding: 0; border: none; cursor: pointer;">
+                    <input type="color" id="brush-color" value="#1F3A3D" style="width: 25px; height: 25px; padding: 0; border: none; cursor: pointer;">
                     <button class="xp-button" onclick="clearCanvas()" style="font-size: 11px;">Clear</button>
-                    <button class="xp-button" id="submit-doodle-btn" onclick="submitDrawing()" style="font-size: 11px; font-weight: bold; color: #ff66cc;">Send to Kitti!</button>
+                    <button class="xp-button" id="submit-doodle-btn" onclick="submitDrawing()" style="font-size: 11px; font-weight: bold; color: #1F3A3D;">Send to Kitti!</button>
                 </div>
-                <p id="draw-status" style="font-size: 11px; color: #ff6699; margin-top: 8px; display: none;">Drawing sent! 💖</p>
+                <p id="draw-status" style="font-size: 11px; color: #5B7685; margin-top: 8px; display: none;">Drawing sent! 💖</p>
             </div>
         </div>
 
@@ -231,7 +231,7 @@ NE WORD SEARCH COMING OUT!!!
                 <button class="close-btn" onclick="closeWindow('window-secret')">X</button>
             </div>
             <div class="window-content center-content error-text">
-                <h2 style="color: #ff66cc; font-family: 'Comic Sans MS', cursive; margin-bottom: 20px;">u found it ♡ go to the hub hehe</h2>
+                <h2 style="color: #5B7685; font-family: 'Comic Sans MS', cursive; margin-bottom: 20px;">u found it ♡ go to the hub hehe</h2>
                 <a href="https://www.pornhub.com/view_video.php?viewkey=6aa8698be28b6" target="_blank" class="xp-button" style="text-decoration: none; padding: 8px 20px; display: inline-block;">Enter Vault</a>
             </div>
         </div>
@@ -242,7 +242,7 @@ NE WORD SEARCH COMING OUT!!!
                 <span>jump_game.exe</span>
                 <button class="close-btn" onclick="closeWindow('window-game')">X</button>
             </div>
-            <div class="window-content no-padding" style="position: relative; overflow: hidden; background: #fff0f5;">
+            <div class="window-content no-padding" style="position: relative; overflow: hidden; background: #EEF2F5;">
                 <div id="game-container">
                     <!-- UI Overlay -->
                     <div id="game-ui">
@@ -261,7 +261,7 @@ NE WORD SEARCH COMING OUT!!!
                     <div id="game-over-screen" class="hidden">
                         <h2>Game Over</h2>
                         <p id="game-over-msg">You fell into the abyss!</p>
-                        <p id="high-score-display" style="font-size: 14px; font-weight: bold; color: #ff99cc; margin-bottom: 15px;"></p>
+                        <p id="high-score-display" style="font-size: 14px; font-weight: bold; color: #93AEBF; margin-bottom: 15px;"></p>
                         <button class="xp-button" onclick="restartGame()">Play Again</button>
                     </div>
                 </div>
