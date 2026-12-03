@@ -27,9 +27,8 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Folder tabs
 function switchFolder(folderName) {
-    const tabs = document.querySelectorAll('.folder-tab');
+    const tabs = document.querySelectorAll('.folder-btn');
     const icons = document.querySelectorAll('.desktop-icons-container .icon');
 
     tabs.forEach((tab) => {
@@ -46,7 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
     switchFolder('18plus');
 });
 
-// Login
 const avatarBtn = document.getElementById('user-avatar');
 const passInput = document.getElementById('password-input');
 const loginBtn = document.getElementById('login-btn');
@@ -71,7 +69,6 @@ loginBtn.addEventListener('click', () => {
     }
 });
 
-// Windows & rapid-click liminal alerts
 let clickCount = 0;
 let clickTimer = null;
 const gameBGM = document.getElementById('game-bgm');
@@ -138,7 +135,6 @@ function triggerLiminalError() {
     errorWin.style.zIndex = 999;
 }
 
-// Draggable windows
 const windows = document.querySelectorAll('.window');
 
 windows.forEach((win) => {
@@ -187,7 +183,6 @@ windows.forEach((win) => {
     }
 });
 
-// Start menu
 document.getElementById('start-btn').addEventListener('click', () => {
     const menu = document.getElementById('start-menu');
     menu.classList.toggle('hidden');
@@ -199,7 +194,6 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Clock & glitch easter egg
 const clock = document.getElementById('clock');
 const glitchTimes = ["00:00 AM", "3:33 AM", "10:21 AM"];
 let isGlitching = false;
@@ -238,9 +232,8 @@ setInterval(() => {
     }
 }, 1000);
 
-// Vertical jump game
 let gameLoop;
-const player = { x: 70, y: 160, width: 180, height: 220, vy: 0 };
+const player = { x: 138, y: 160, width: 44, height: 44, vy: 0 };
 let platforms = [];
 let items = [];
 const gravity = 0.09;
@@ -288,7 +281,7 @@ function initGame() {
     lives = 3;
 
     player.y = 160;
-    player.x = 70;
+    player.x = 138;
     player.vy = 0;
 
     updateHearts();
@@ -296,10 +289,10 @@ function initGame() {
     document.getElementById('game-over-screen').classList.add('hidden');
     document.getElementById('start-overlay').classList.remove('hidden');
 
-    platforms.push({ x: 60, y: 380, element: null });
+    platforms.push({ x: 128, y: 340, element: null });
 
-    for (let i = 1; i <= 3; i++) {
-        platforms.push({ x: Math.random() * 120, y: 380 - (i * 75), element: null });
+    for (let i = 1; i <= 4; i++) {
+        platforms.push({ x: Math.random() * 240, y: 340 - (i * 70), element: null });
     }
     renderGameObjects();
 
@@ -331,16 +324,15 @@ function updateGame() {
             player.x -= 320;
         }
 
-        // Platform collision
         if (player.vy > 0) {
             const preciseCenter = player.x + (player.width / 2);
 
             platforms.forEach((plat) => {
                 if (
-                    preciseCenter > plat.x + 30 &&
-                    preciseCenter < plat.x + 170 &&
-                    player.y + player.height > plat.y + 10 &&
-                    player.y + player.height < plat.y + 30 + player.vy
+                    preciseCenter > plat.x - 4 &&
+                    preciseCenter < plat.x + 68 &&
+                    player.y + player.height > plat.y &&
+                    player.y + player.height < plat.y + 18 + player.vy
                 ) {
                     player.vy = jumpPower;
 
@@ -354,15 +346,14 @@ function updateGame() {
             });
         }
 
-        // Item collision
         const itemGrabCenter = player.x + (player.width / 2);
         items.forEach((item) => {
             if (
                 item.element &&
-                itemGrabCenter > item.x - 30 &&
-                itemGrabCenter < item.x + 70 &&
+                itemGrabCenter > item.x - 16 &&
+                itemGrabCenter < item.x + 40 &&
                 player.y + player.height > item.y &&
-                player.y < item.y + 40
+                player.y < item.y + 28
             ) {
                 player.vy = -7.2;
                 score += 500;
@@ -372,10 +363,9 @@ function updateGame() {
             }
         });
 
-        // Camera scrolling and spawning
-        if (player.y < 150) {
-            const diff = 150 - player.y;
-            player.y = 150;
+        if (player.y < 140) {
+            const diff = 140 - player.y;
+            player.y = 140;
             score += Math.floor(diff);
             document.getElementById('score-display').innerText = `Score: ${score}`;
 
@@ -387,7 +377,7 @@ function updateGame() {
             });
 
             platforms = platforms.filter((plat) => {
-                if (plat.y > 420) {
+                if (plat.y > 380) {
                     if (plat.element) plat.element.remove();
                     return false;
                 }
@@ -396,29 +386,28 @@ function updateGame() {
 
             items = items.filter((item) => {
                 if (!item.element) return false;
-                if (item.y > 420) {
+                if (item.y > 380) {
                     item.element.remove();
                     return false;
                 }
                 return true;
             });
 
-            while (platforms.length < 4) {
+            while (platforms.length < 5) {
                 const lastY = platforms[platforms.length - 1]?.y || 0;
-                const newPlatX = Math.random() * 120;
-                const newPlatY = lastY - (Math.random() * 15 + 70);
+                const newPlatX = Math.random() * 240;
+                const newPlatY = lastY - (Math.random() * 15 + 65);
 
                 platforms.push({ x: newPlatX, y: newPlatY, element: null });
 
-                if (Math.random() < 0.15) {
-                    items.push({ x: newPlatX + 80, y: newPlatY - 40, element: null });
+                if (Math.random() < 0.2) {
+                    items.push({ x: newPlatX + 20, y: newPlatY - 28, element: null });
                 }
             }
             renderGameObjects();
         }
 
-        // Fall handling
-        if (player.y > 420) {
+        if (player.y > 380) {
             lives--;
             updateHearts();
 
@@ -428,7 +417,7 @@ function updateGame() {
 
                 player.y = 160;
                 player.vy = 0;
-                platforms.push({ x: player.x - 10, y: 380, element: null });
+                platforms.push({ x: Math.max(0, Math.min(256, player.x - 10)), y: 340, element: null });
                 renderGameObjects();
             } else {
                 gameActive = false;
@@ -509,7 +498,6 @@ function updateHearts() {
 
 window.restartGame = initGame;
 
-// Screensaver
 let screensaverTimeout;
 const screensaver = document.getElementById('screensaver');
 const logo = document.getElementById('bounce-logo');
@@ -551,7 +539,6 @@ function animateLogo() {
     document.addEventListener(evt, resetScreensaver);
 });
 
-// Doodle canvas
 const canvas = document.getElementById('doodle-canvas');
 const ctx = canvas.getContext('2d');
 let isDrawing = false;
@@ -640,7 +627,6 @@ async function submitDrawing() {
     }
 }
 
-// Polaroid widget
 const polaroid = document.getElementById('polaroid-widget');
 const resizeBtn = document.getElementById('resize-polaroid-btn');
 
