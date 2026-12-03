@@ -47,7 +47,7 @@
             </div>
             <div class="window-content center-content">
                 <p style="text-align: center; margin-bottom: 15px; font-weight: bold; color: #1F3A3D;">
-                   💢 sale <br><br> mini discounts on all art this week!
+                   💢 EXCLUSIVE DROP THIS SATURDAY  <br><br> hand stitched, heavily scented NSFW word search books dropping Saturday
                 </p>
                 <button class="xp-button" onclick="document.getElementById('system-alert').classList.add('hidden')">Got it!</button>
             </div>
@@ -65,6 +65,10 @@
             <button type="button" class="folder-btn" data-folder="all" onclick="switchFolder('all')">
                 <span>❄️ All</span>
             </button>
+        </div>
+
+        <div class="mood-bar">
+            <span id="daily-mood-badge" aria-live="polite">mood: ❄️</span>
         </div>
 
         <div class="desktop-icons-container">
@@ -144,8 +148,8 @@
         <div id="polaroid-widget" class="polaroid-small">
             <div class="cute-tape"></div>
             <button id="resize-polaroid-btn">⤢</button>
-            <img src="recentdrawing.jpg" alt="Recent Doodle" draggable="false">
-            <p class="polaroid-caption">♡ recent doodle ♡</p>
+            <img id="polaroid-img" src="recentdrawing.jpg" alt="Recent Doodle" draggable="false">
+            <p id="polaroid-caption" class="polaroid-caption">♡ recent doodle ♡</p>
         </div>
 
         <div id="idle-whisper" class="hidden" aria-live="polite"></div>
