@@ -148,6 +148,8 @@
             <p class="polaroid-caption">♡ recent doodle ♡</p>
         </div>
 
+        <div id="idle-whisper" class="hidden" aria-live="polite"></div>
+
         <div id="taskbar">
             <div id="start-btn">
                 <img src="https://win98icons.alexmeub.com/icons/png/windows_slanted-1.png" alt="Start" id="start-logo">
@@ -162,8 +164,9 @@
         </div>
 
         <div id="start-menu" class="hidden">
+            <div id="start-avatar-bubble" class="hidden"></div>
             <div class="start-header">
-                <img src="pfp.jpg" alt="sveta">
+                <img src="pfp.jpg" alt="sveta" id="start-avatar" title="tap me">
                 <span>Sveta 🤍</span>
             </div>
             <div class="start-body">
@@ -216,8 +219,9 @@
                 <span>untitled - notepad</span>
                 <button class="close-btn" onclick="closeWindow('window-notepad')">X</button>
             </div>
-            <div class="window-content no-padding">
-                <textarea class="notepad-area" placeholder="Type here..."></textarea>
+            <div class="window-content no-padding notepad-wrapper">
+                <textarea id="notepad-textarea" class="notepad-area" placeholder="Type here..."></textarea>
+                <div id="notepad-secret-toast" class="hidden"></div>
             </div>
         </div>
 
