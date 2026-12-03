@@ -315,7 +315,7 @@ setInterval(() => {
 
 // Vertical jump game
 let gameLoop;
-const player = { x: 138, y: 160, width: 44, height: 44, vy: 0 };
+const player = { x: 102, y: 150, width: 115, height: 140, vy: 0 };
 let platforms = [];
 let items = [];
 const gravity = 0.09;
@@ -362,8 +362,8 @@ function initGame() {
     score = 0;
     lives = 3;
 
-    player.y = 160;
-    player.x = 138;
+    player.y = 150;
+    player.x = 102;
     player.vy = 0;
 
     updateHearts();
@@ -371,10 +371,10 @@ function initGame() {
     document.getElementById('game-over-screen').classList.add('hidden');
     document.getElementById('start-overlay').classList.remove('hidden');
 
-    platforms.push({ x: 128, y: 340, element: null });
+    platforms.push({ x: 108, y: 315, element: null });
 
     for (let i = 1; i <= 4; i++) {
-        platforms.push({ x: Math.random() * 240, y: 340 - (i * 70), element: null });
+        platforms.push({ x: Math.random() * 200, y: 315 - (i * 75), element: null });
     }
     renderGameObjects();
 
@@ -408,13 +408,14 @@ function updateGame() {
 
         if (player.vy > 0) {
             const preciseCenter = player.x + (player.width / 2);
+            const feetY = player.y + player.height - 12;
 
             platforms.forEach((plat) => {
                 if (
-                    preciseCenter > plat.x - 4 &&
-                    preciseCenter < plat.x + 68 &&
-                    player.y + player.height > plat.y &&
-                    player.y + player.height < plat.y + 18 + player.vy
+                    preciseCenter > plat.x + 8 &&
+                    preciseCenter < plat.x + 97 &&
+                    feetY > plat.y + 8 &&
+                    feetY < plat.y + 28 + player.vy
                 ) {
                     player.vy = jumpPower;
 
@@ -433,9 +434,9 @@ function updateGame() {
             if (
                 item.element &&
                 itemGrabCenter > item.x - 16 &&
-                itemGrabCenter < item.x + 40 &&
-                player.y + player.height > item.y &&
-                player.y < item.y + 28
+                itemGrabCenter < item.x + 50 &&
+                player.y + player.height - 15 > item.y &&
+                player.y + 20 < item.y + 34
             ) {
                 player.vy = -7.2;
                 score += 500;
@@ -445,9 +446,9 @@ function updateGame() {
             }
         });
 
-        if (player.y < 140) {
-            const diff = 140 - player.y;
-            player.y = 140;
+        if (player.y < 110) {
+            const diff = 110 - player.y;
+            player.y = 110;
             score += Math.floor(diff);
             document.getElementById('score-display').innerText = `Score: ${score}`;
 
@@ -477,19 +478,19 @@ function updateGame() {
 
             while (platforms.length < 5) {
                 const lastY = platforms[platforms.length - 1]?.y || 0;
-                const newPlatX = Math.random() * 240;
-                const newPlatY = lastY - (Math.random() * 15 + 65);
+                const newPlatX = Math.random() * 200;
+                const newPlatY = lastY - (Math.random() * 15 + 70);
 
                 platforms.push({ x: newPlatX, y: newPlatY, element: null });
 
                 if (Math.random() < 0.2) {
-                    items.push({ x: newPlatX + 20, y: newPlatY - 28, element: null });
+                    items.push({ x: newPlatX + 35, y: newPlatY - 34, element: null });
                 }
             }
             renderGameObjects();
         }
 
-        if (player.y > 380) {
+        if (player.y > 360) {
             lives--;
             updateHearts();
 
@@ -497,9 +498,9 @@ function updateGame() {
                 gameStarted = false;
                 document.getElementById('start-overlay').classList.remove('hidden');
 
-                player.y = 160;
+                player.y = 150;
                 player.vy = 0;
-                platforms.push({ x: Math.max(0, Math.min(256, player.x - 10)), y: 340, element: null });
+                platforms.push({ x: Math.max(0, Math.min(215, player.x + 5)), y: 315, element: null });
                 renderGameObjects();
             } else {
                 gameActive = false;
