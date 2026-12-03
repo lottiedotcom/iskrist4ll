@@ -397,6 +397,7 @@ html {
     flex-direction: column;
     z-index: 100;
     box-shadow: 0 6px 18px rgba(31, 58, 61, 0.22);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .title-bar {
@@ -450,6 +451,31 @@ html {
     padding: 0;
 }
 
+/* Notepad toolbar, tints, glows & counter */
+.notepad-toolbar {
+    display: flex;
+    gap: 6px;
+    padding: 6px 8px;
+    background: var(--frost);
+    border-bottom: 1px solid var(--glacier);
+}
+
+.notepad-tool-btn {
+    padding: 4px 10px;
+    border: 1px solid var(--slate);
+    border-radius: 4px;
+    background: linear-gradient(to bottom, #ffffff, var(--snow) 55%, var(--frost));
+    color: var(--spruce);
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.notepad-tool-btn:hover {
+    background: var(--glacier);
+    color: var(--snow);
+}
+
 .notepad-wrapper {
     display: flex;
     flex-direction: column;
@@ -458,7 +484,7 @@ html {
 .notepad-area {
     width: 100%;
     flex: 1;
-    min-height: 220px;
+    min-height: 200px;
     border: none;
     outline: none;
     resize: none;
@@ -467,6 +493,47 @@ html {
     padding: 10px;
     background: #ffffff;
     color: var(--spruce);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.notepad-area.tint-frost {
+    background: #E4EFF6;
+    color: #1A353A;
+}
+
+.notepad-area.tint-kitti {
+    background: #F9EEF2;
+    color: #2B1E25;
+}
+
+.notepad-area.tint-sveta {
+    background: #E8ECF7;
+    color: #1E273B;
+}
+
+.notepad-area.tint-horny {
+    background: #F7EFE6;
+    color: #2E2219;
+}
+
+#window-notepad.glow-frost {
+    border-color: #93AEBF;
+    box-shadow: 0 0 16px rgba(147, 174, 191, 0.85);
+}
+
+#window-notepad.glow-kitti {
+    border-color: #D89BB2;
+    box-shadow: 0 0 16px rgba(216, 155, 178, 0.8);
+}
+
+#window-notepad.glow-sveta {
+    border-color: #7486B4;
+    box-shadow: 0 0 16px rgba(116, 134, 180, 0.8);
+}
+
+#window-notepad.glow-horny {
+    border-color: #B8865C;
+    box-shadow: 0 0 16px rgba(184, 134, 92, 0.8);
 }
 
 #notepad-secret-toast {
@@ -477,6 +544,17 @@ html {
     font-size: 12px;
     font-weight: bold;
     text-align: center;
+}
+
+.notepad-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 4px 10px;
+    background: var(--frost);
+    border-top: 1px solid var(--glacier);
+    font-family: 'Lucida Console', Courier, monospace;
+    font-size: 11px;
+    color: var(--slate);
 }
 
 .center-content {
