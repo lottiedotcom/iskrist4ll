@@ -11,6 +11,20 @@ const liminalMessages = [
     "Please stop tapping the glass."
 ];
 
+const idleWhispers = [
+    "still snowy out there...",
+    "someone left the window cracked.",
+    "quiet on the desktop, isn't it?",
+    "the snow keeps falling even when nobody's looking."
+];
+
+const notepadSecrets = [
+    { keyword: "frost", message: "u acknowledged winter mode ❄️" },
+    { keyword: "kitti", message: "♡ hey there, leaving little notes in the snow? ♡" },
+    { keyword: "sveta", message: "🌀 u seem sleepy... Let's kiss" },
+    { keyword: "horny", message: "wow... I had a feeling..." }
+];
+
 const clickAudio = document.getElementById('ui-click-sound');
 
 function playClickSound() {
@@ -21,7 +35,7 @@ function playClickSound() {
 }
 
 document.addEventListener('click', (e) => {
-    const isClickable = e.target.closest('.icon, button, a, #start-btn, #clock, #user-avatar');
+    const isClickable = e.target.closest('.icon, button, a, #start-btn, #clock, #user-avatar, #start-avatar');
     if (isClickable) {
         playClickSound();
     }
@@ -55,7 +69,7 @@ loginBtn.addEventListener('click', () => {
     if (passInput.value.toLowerCase() === CORRECT_PASSWORD) {
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('desktop').classList.remove('hidden');
-        resetScreensaver();
+        resetIdleTimers();
 
         setTimeout(() => {
             const systemAlert = document.getElementById('system-alert');
@@ -86,7 +100,7 @@ function openWindow(id) {
     if (id === 'window-game') {
         if (!gameActive) {
             initGame();
-            resetScreensaver();
+            resetIdleTimers();
         }
         if (gameBGM) {
             gameBGM.currentTime = 0;
@@ -102,7 +116,7 @@ function closeWindow(id) {
     if (id === 'window-game') {
         gameActive = false;
         cancelAnimationFrame(gameLoop);
-        resetScreensaver();
+        resetIdleTimers();
 
         if (gameBGM) {
             gameBGM.pause();
@@ -183,6 +197,7 @@ windows.forEach((win) => {
     }
 });
 
+// Start menu & avatar multi-tap Easter egg
 document.getElementById('start-btn').addEventListener('click', () => {
     const menu = document.getElementById('start-menu');
     menu.classList.toggle('hidden');
@@ -194,6 +209,72 @@ document.addEventListener('click', (e) => {
     }
 });
 
+const startAvatar = document.getElementById('start-avatar');
+const startAvatarBubble = document.getElementById('start-avatar-bubble');
+let startAvatarTaps = 0;
+let startAvatarResetTimer = null;
+let startBubbleHideTimer = null;
+
+function showStartAvatarMessage(text) {
+    if (!startAvatarBubble) return;
+    startAvatarBubble.innerText = text;
+    startAvatarBubble.classList.remove('hidden');
+    clearTimeout(startBubbleHideTimer);
+    startBubbleHideTimer = setTimeout(() => {
+        startAvatarBubble.classList.add('hidden');
+    }, 3500);
+}
+
+if (startAvatar) {
+    startAvatar.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startAvatarTaps++;
+
+        clearTimeout(startAvatarResetTimer);
+        startAvatarResetTimer = setTimeout(() => {
+            startAvatarTaps = 0;
+        }, 4000);
+
+        if (startAvatarTaps === 3) {
+            showStartAvatarMessage("careful!! ur gonna rub the frost right off my pfp ><");
+        } else if (startAvatarTaps === 5) {
+            showStartAvatarMessage("ok okayyyyy I see u poking around :3");
+        } else if (startAvatarTaps === 7) {
+            showStartAvatarMessage(">:( hey! That's starting to hurt...");
+            startAvatarTaps = 0;
+        }
+    });
+}
+
+// Notepad secret phrases Easter egg
+const notepadTextarea = document.getElementById('notepad-textarea');
+const notepadSecretToast = document.getElementById('notepad-secret-toast');
+const triggeredNotepadKeys = new Set();
+let notepadToastTimer = null;
+
+if (notepadTextarea && notepadSecretToast) {
+    notepadTextarea.addEventListener('input', () => {
+        const value = notepadTextarea.value.toLowerCase();
+
+        notepadSecrets.forEach((secret) => {
+            const hasWord = value.includes(secret.keyword);
+            if (hasWord && !triggeredNotepadKeys.has(secret.keyword)) {
+                triggeredNotepadKeys.add(secret.keyword);
+                notepadSecretToast.innerText = secret.message;
+                notepadSecretToast.classList.remove('hidden');
+
+                clearTimeout(notepadToastTimer);
+                notepadToastTimer = setTimeout(() => {
+                    notepadSecretToast.classList.add('hidden');
+                }, 4000);
+            } else if (!hasWord && triggeredNotepadKeys.has(secret.keyword)) {
+                triggeredNotepadKeys.delete(secret.keyword);
+            }
+        });
+    });
+}
+
+// Clock & glitch easter egg
 const clock = document.getElementById('clock');
 const glitchTimes = ["00:00 AM", "3:33 AM", "10:21 AM"];
 let isGlitching = false;
@@ -232,6 +313,7 @@ setInterval(() => {
     }
 }, 1000);
 
+// Vertical jump game
 let gameLoop;
 const player = { x: 138, y: 160, width: 44, height: 44, vy: 0 };
 let platforms = [];
@@ -498,7 +580,10 @@ function updateHearts() {
 
 window.restartGame = initGame;
 
+// Idle desktop whisper & screensaver
+let whisperTimeout;
 let screensaverTimeout;
+const idleWhisperEl = document.getElementById('idle-whisper');
 const screensaver = document.getElementById('screensaver');
 const logo = document.getElementById('bounce-logo');
 
@@ -508,17 +593,36 @@ let dx = 2;
 let dy = 2;
 let animationFrame;
 
-function resetScreensaver() {
+function showIdleWhisper() {
+    const desktop = document.getElementById('desktop');
+    if (!idleWhisperEl || !desktop || desktop.classList.contains('hidden') || gameActive) return;
+
+    const randomWhisper = idleWhispers[Math.floor(Math.random() * idleWhispers.length)];
+    idleWhisperEl.innerText = randomWhisper;
+    idleWhisperEl.classList.remove('hidden');
+}
+
+function resetIdleTimers() {
+    clearTimeout(whisperTimeout);
     clearTimeout(screensaverTimeout);
+
+    if (idleWhisperEl) {
+        idleWhisperEl.classList.add('hidden');
+    }
+
     screensaver.classList.add('hidden');
     cancelAnimationFrame(animationFrame);
 
     if (gameActive) return;
 
-    screensaverTimeout = setTimeout(showScreensaver, 10000);
+    whisperTimeout = setTimeout(showIdleWhisper, 15000);
+    screensaverTimeout = setTimeout(showScreensaver, 30000);
 }
 
 function showScreensaver() {
+    if (idleWhisperEl) {
+        idleWhisperEl.classList.add('hidden');
+    }
     screensaver.classList.remove('hidden');
     x = Math.random() * (window.innerWidth - 80);
     y = Math.random() * (window.innerHeight - 80);
@@ -535,10 +639,11 @@ function animateLogo() {
     animationFrame = requestAnimationFrame(animateLogo);
 }
 
-['mousemove', 'touchstart', 'click', 'scroll'].forEach((evt) => {
-    document.addEventListener(evt, resetScreensaver);
+['mousemove', 'touchstart', 'click', 'scroll', 'keydown'].forEach((evt) => {
+    document.addEventListener(evt, resetIdleTimers);
 });
 
+// Doodle canvas
 const canvas = document.getElementById('doodle-canvas');
 const ctx = canvas.getContext('2d');
 let isDrawing = false;
@@ -627,6 +732,7 @@ async function submitDrawing() {
     }
 }
 
+// Polaroid widget
 const polaroid = document.getElementById('polaroid-widget');
 const resizeBtn = document.getElementById('resize-polaroid-btn');
 
