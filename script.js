@@ -193,7 +193,7 @@ if (notepadSaveBtn && notepadTextarea) {
     notepadSaveBtn.addEventListener('click', () => {
         const currentText = notepadTextarea.value;
         localStorage.setItem(NOTEPAD_STORAGE_KEY, currentText);
-        showNotepadBanner("💾 Saved note & sent to Discord!", 3000);
+        showNotepadBanner("💾 Saved note", 3000);
         sendNotepadActionToDiscord("Saved", currentText);
     });
 }
