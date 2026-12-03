@@ -738,8 +738,8 @@ html {
 
 .game-player {
     position: absolute;
-    width: 44px;
-    height: 44px;
+    width: 115px;
+    height: 140px;
     background: url('gc.png') center/contain no-repeat;
     z-index: 15;
     pointer-events: none;
@@ -747,22 +747,21 @@ html {
 
 .game-platform {
     position: absolute;
-    width: 64px;
-    height: 14px;
-    background: url('cloud.png') center/contain no-repeat, var(--glacier);
-    border-radius: 6px;
+    width: 105px;
+    height: 46px;
+    background: url('cloud.png') center/contain no-repeat;
     z-index: 10;
     pointer-events: none;
 }
 
 .platform-bounce {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
 }
 
 .game-item {
     position: absolute;
-    width: 24px;
-    height: 24px;
+    width: 34px;
+    height: 34px;
     background: url('item.png') center/contain no-repeat;
     z-index: 12;
     pointer-events: none;
