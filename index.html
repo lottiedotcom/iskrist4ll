@@ -39,8 +39,10 @@
         <!-- 1. SCROLLING MARQUEE TEXT -->
         <div id="news-marquee">
             <div class="marquee-content">
-                ❄️ Limited offer - 20% off for 30 days!
-NE WORD SEARCH COMING OUT!!!
+                <span>❄️ Limited offer - 20% off for 30 days!</span>
+                <span>✦ NEW WORD SEARCH COMING OUT!!! ✦</span>
+                <span>❄️ Limited offer - 20% off for 30 days!</span>
+                <span>✦ NEW WORD SEARCH COMING OUT!!! ✦</span>
             </div>
         </div>
 
@@ -61,78 +63,86 @@ NE WORD SEARCH COMING OUT!!!
         <!-- ========================================== -->
         <!-- ========================================== -->
 
-        <!-- DIRECT LINK DESKTOP ICONS -->
+        <!-- FOLDER TABS -->
+        <div class="folder-tabs" role="tablist" aria-label="Desktop folders">
+            <button type="button" class="folder-tab active" data-folder="18plus" onclick="switchFolder('18plus')">📁 18+</button>
+            <button type="button" class="folder-tab" data-folder="extras" onclick="switchFolder('extras')">📁 About & extras</button>
+            <button type="button" class="folder-tab" data-folder="all" onclick="switchFolder('all')">❄️ All</button>
+        </div>
+
+        <!-- DIRECT LINK & WINDOW DESKTOP ICONS -->
         <div class="desktop-icons-container">
             
-            <div class="icon" onclick="window.open('https://onlyfans.com/iskrist4ll', '_blank')">
+            <!-- 18+ FOLDER -->
+            <div class="icon" data-category="18plus" onclick="window.open('https://onlyfans.com/iskrist4ll', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/camera3_vid-4.png" class="icon-img" alt="OnlyFans">
                 <span>onlyfans</span>
             </div>
 
-            <div class="icon" onclick="window.open('https://fansly.com/puppyc0w', '_blank')">
+            <div class="icon" data-category="18plus" onclick="window.open('https://fansly.com/puppyc0w', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/cassette_tape-1.png" class="icon-img" alt="Fansly">
                 <span>fansly</span>
             </div>
 
-            <div class="icon" onclick="window.open('https://onlyfans.com/pocket.puff', '_blank')">
+            <div class="icon" data-category="18plus" onclick="window.open('https://onlyfans.com/pocket.puff', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/camera3-4.png" class="icon-img" alt="Free OF">
                 <span>free nsfw</span>
             </div>
 
-            <div class="icon" onclick="window.open('https://x.com/iskrist4ll', '_blank')">
+            <div class="icon" data-category="18plus" onclick="window.open('https://x.com/iskrist4ll', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/msie1-0.png" class="icon-img" alt="X">
                 <span>twitter</span>
             </div>
 
-            <div class="icon" onclick="window.open('https://www.facebook.com/NurseUmiushi', '_blank')">
+            <div class="icon" data-category="18plus" onclick="window.open('https://www.facebook.com/NurseUmiushi', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/address_book-0.png" class="icon-img" alt="Facebook">
-                <span>facebook</span>
+                <span>fb</span>
             </div>
 
-            <div class="icon" onclick="window.open('https://www.instagram.com/iskrist4ll?igsh=ZHN0bWdhMnJ5Znlz', '_blank')">
+            <div class="icon" data-category="18plus" onclick="window.open('https://www.instagram.com/iskrist4ll?igsh=ZHN0bWdhMnJ5Znlz', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/camera3-1.png" class="icon-img" alt="Instagram">
-                <span>instagram</span>
+                <span>ig</span>
             </div>
 
-            <div class="icon" onclick="window.open('https://www.snapchat.com/add/iskrist4ll?share_id=Akr7Hrtp_U0&locale=en-US', '_blank')">
+            <div class="icon" data-category="18plus" onclick="window.open('https://www.snapchat.com/add/iskrist4ll?share_id=Akr7Hrtp_U0&locale=en-US', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/modem-4.png" class="icon-img" alt="Snapchat">
-                <span>snapchat</span>
+                <span>snap</span>
             </div>
 
-            <div class="icon" onclick="window.open('https://www.pornhub.com/view_video.php?viewkey=6aa44d030f144', '_blank')">
-                <img src="https://win98icons.alexmeub.com/icons/png/paint_file-0.png" class="icon-img" alt="Art Instagram">
+            <div class="icon" data-category="18plus" onclick="window.open('https://www.pornhub.com/view_video.php?viewkey=6aa44d030f144', '_blank')">
+                <img src="https://win98icons.alexmeub.com/icons/png/paint_file-0.png" class="icon-img" alt="The Hub">
                 <span>the hub</span>
             </div>
 
-            <div class="icon" onclick="window.open('https://listography.com/svetasliva?m=6404158689', '_blank')">
+            <!-- ABOUT & EXTRAS FOLDER -->
+            <div class="icon" data-category="extras" onclick="window.open('https://listography.com/svetasliva?m=6404158689', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/notepad_file-0.png" class="icon-img" alt="Listography">
                 <span>my lists</span>
             </div>
 
-            <div class="icon" onclick="window.open('https://MFCsha.re/Puppyc0w/askme/ask-me-your-kinky-questions', '_blank')">
+            <div class="icon" data-category="extras" onclick="window.open('https://MFCsha.re/Puppyc0w/askme/ask-me-your-kinky-questions', '_blank')">
                 <img src="https://win98icons.alexmeub.com/icons/png/help_book_big-0.png" class="icon-img" alt="Ask Me">
                 <span>ask me</span>
             </div>
 
-            <!-- NATIVE SYSTEM WINDOW ICONS -->
-            <div class="icon" onclick="openWindow('window-about')">
+            <div class="icon" data-category="extras" onclick="openWindow('window-about')">
                 <img src="https://win98icons.alexmeub.com/icons/png/directory_explorer-5.png" class="icon-img" alt="About">
                 <span>about me 🌸</span>
             </div>
 
-            <div class="icon" onclick="openWindow('window-notepad')">
+            <div class="icon" data-category="extras" onclick="openWindow('window-notepad')">
                 <img src="https://win98icons.alexmeub.com/icons/png/notepad-1.png" class="icon-img" alt="Notepad">
                 <span>notepad</span>
             </div>
 
-            <div class="icon" onclick="openWindow('window-game')">
+            <div class="icon" data-category="extras" onclick="openWindow('window-game')">
                 <img src="https://win98icons.alexmeub.com/icons/png/joystick-0.png" class="icon-img" alt="Mini Game">
                 <span>jump_game 🎮</span>
             </div>
             
-            <div class="icon" onclick="openWindow('window-draw')">
+            <div class="icon" data-category="extras" onclick="openWindow('window-draw')">
                 <img src="https://win98icons.alexmeub.com/icons/png/paint_file-2.png" class="icon-img" alt="Draw for me">
-                <span>send me a anon doodle 🖍️</span>
+                <span>send anon doodles here! 🖍️</span>
             </div>
 
         </div>
