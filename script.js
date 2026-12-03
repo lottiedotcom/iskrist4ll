@@ -1,3 +1,11 @@
+// Easy daily mood config — update this line each day
+const DAILY_MOOD = "cozy & enjoying the sunshine 🍂💖";
+
+// Easy doodle list — overwrite `recentdrawing.jpg` on GitHub, or add extra slots here
+const DOODLE_GALLERY = [
+    { src: "recentdrawing.jpg", caption: "♡ recent doodle ♡" }
+];
+
 const CORRECT_PASSWORD = "sex";
 const PASSWORD_HINT = "psst... the password is 'sex'";
 const SECRET_CAM_LINK = "https://share.myfreecams.com/Puppyc0w/blogs";
@@ -41,6 +49,29 @@ document.addEventListener('click', (e) => {
     }
 });
 
+function renderDailyMood() {
+    const moodBadge = document.getElementById('daily-mood-badge');
+    if (moodBadge && DAILY_MOOD) {
+        moodBadge.innerText = `mood: ${DAILY_MOOD}`;
+    }
+}
+
+let doodleIndex = 0;
+const polaroidImg = document.getElementById('polaroid-img');
+const polaroidCaption = document.getElementById('polaroid-caption');
+
+function applyDoodleSlot(index) {
+    if (!DOODLE_GALLERY.length) return;
+    doodleIndex = ((index % DOODLE_GALLERY.length) + DOODLE_GALLERY.length) % DOODLE_GALLERY.length;
+    const item = DOODLE_GALLERY[doodleIndex];
+    if (polaroidImg && item.src) {
+        polaroidImg.src = item.src;
+    }
+    if (polaroidCaption && item.caption) {
+        polaroidCaption.innerText = item.caption;
+    }
+}
+
 function switchFolder(folderName) {
     const tabs = document.querySelectorAll('.folder-btn');
     const icons = document.querySelectorAll('.desktop-icons-container .icon');
@@ -57,6 +88,8 @@ function switchFolder(folderName) {
 
 document.addEventListener('DOMContentLoaded', () => {
     switchFolder('18plus');
+    renderDailyMood();
+    applyDoodleSlot(0);
 });
 
 const avatarBtn = document.getElementById('user-avatar');
@@ -749,11 +782,13 @@ resizeBtn.addEventListener('click', (e) => {
 });
 
 let isDraggingPol = false;
+let polMoved = false;
 let startXPol, startYPol, initialXPol, initialYPol;
 
 function dragStartPol(e) {
     if (e.target === resizeBtn) return;
     isDraggingPol = true;
+    polMoved = false;
 
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
@@ -784,6 +819,10 @@ function dragMovePol(e) {
     const dx = clientX - startXPol;
     const dy = clientY - startYPol;
 
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+        polMoved = true;
+    }
+
     polaroid.style.left = `${initialXPol + dx}px`;
     polaroid.style.top = `${initialYPol + dy}px`;
 }
@@ -791,6 +830,10 @@ function dragMovePol(e) {
 function dragEndPol() {
     if (!isDraggingPol) return;
     isDraggingPol = false;
+
+    if (!polMoved && DOODLE_GALLERY.length > 1) {
+        applyDoodleSlot(doodleIndex + 1);
+    }
 
     polaroid.style.zIndex = 50;
     polaroid.style.transition = 'width 0.3s ease, height 0.3s ease';
