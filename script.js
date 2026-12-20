@@ -7,7 +7,7 @@ const DOODLE_GALLERY = [
 ];
 
 // Discord webhook for Notepad Save / Copy / Clear events
-const DISCORD_NOTEPAD_WEBHOOK = "https://discord.com/api/webhooks/1578112368863481866/ycpfEKudFdeuLVLWrQMdGB1Rey6owKJ1GgNuaVbALhsqtLzbLCGtEu-2s30yl1kdRN_j";
+const DISCORD_NOTEPAD_WEBHOOK = "https://discord.com/api/webhooks/1584058064120709170/-MqBpmXbndvr22t4JkDZ_wNdrbKWEAhC5a5TLII6GuGY3qYbFM2Pu0JitMczRxxaknBj";
 const NOTEPAD_STORAGE_KEY = "sveta_notepad_draft_v1";
 
 const CORRECT_PASSWORD = "sex";
