@@ -1,5 +1,5 @@
 // Easy daily mood config — update this line each day
-const DAILY_MOOD = "cozy & wnjoying the sunshine 💖🌺";
+const DAILY_MOOD = "cozy & enjoying the cool air";
 
 // Easy doodle list — overwrite `recentdrawing.jpg` on GitHub, or add extra slots here
 const DOODLE_GALLERY = [
