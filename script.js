@@ -6,8 +6,6 @@ const DOODLE_GALLERY = [
     { src: "recentdrawing.jpg", caption: "♡ recent doodle ♡" }
 ];
 
-// Discord webhook for Notepad Save / Copy / Clear events
-const DISCORD_NOTEPAD_WEBHOOK = "https://discord.com/api/webhooks/1584058064120709170/-MqBpmXbndvr22t4JkDZ_wNdrbKWEAhC5a5TLII6GuGY3qYbFM2Pu0JitMczRxxaknBj";
 const NOTEPAD_STORAGE_KEY = "sveta_notepad_draft_v1";
 
 const CORRECT_PASSWORD = "sex";
@@ -90,7 +88,7 @@ function switchFolder(folderName) {
     });
 }
 
-// Interactive Notepad: word count, Save/Clear/Copy, Discord webhook, secret visual themes
+// Interactive Notepad: word count, Save/Clear/Copy, Discord webhook via /api/notify, secret visual themes
 const notepadWindow = document.getElementById('window-notepad');
 const notepadTextarea = document.getElementById('notepad-textarea');
 const notepadSecretToast = document.getElementById('notepad-secret-toast');
@@ -143,20 +141,19 @@ function showNotepadBanner(message, durationMs = 4000) {
 }
 
 function sendNotepadActionToDiscord(actionLabel, textSnapshot) {
-    if (!DISCORD_NOTEPAD_WEBHOOK) return;
     const { words, chars } = getTextStats(textSnapshot);
     const preview = textSnapshot.trim()
         ? (textSnapshot.length > 1200 ? `${textSnapshot.slice(0, 1200)}…` : textSnapshot)
         : "(empty)";
 
-    fetch(DISCORD_NOTEPAD_WEBHOOK, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+    fetch('/api/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             content: `📝 **Notepad ${actionLabel}** (${words} words, ${chars} chars)\n\`\`\`\n${preview.replace(/```/g, "'''")}\n\`\`\``
         })
     }).catch((err) => {
-        console.error("Discord webhook error:", err);
+        console.error("Notify API error:", err);
     });
 }
 
