@@ -1,5 +1,5 @@
 // Easy daily mood config — update this line each day
-const DAILY_MOOD = "cozy & enjoying the cool air";
+const DAILY_MOOD = "sleepy & cozy";
 
 // Easy doodle list — overwrite `recentdrawing.jpg` on GitHub, or add extra slots here
 const DOODLE_GALLERY = [
@@ -48,6 +48,56 @@ document.addEventListener('click', (e) => {
     const isClickable = e.target.closest('.icon, button, a, #start-btn, #clock, #user-avatar, #start-avatar');
     if (isClickable) {
         playClickSound();
+    }
+});
+
+// Analytics & Discord Logging (/api/log)
+function sendLogEvent(data) {
+    const payload = JSON.stringify({
+        path: window.location.pathname + window.location.search,
+        referrer: document.referrer || "direct",
+        ...data
+    });
+
+    if (typeof fetch === "function") {
+        fetch("/api/log", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload,
+            keepalive: true
+        }).catch(() => {});
+    } else if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: "application/json" });
+        navigator.sendBeacon("/api/log", blob);
+    }
+}
+
+function logVisit() {
+    sendLogEvent({ type: "visit" });
+}
+
+document.addEventListener("click", (e) => {
+    const icon = e.target.closest(".desktop-icons-container .icon");
+    if (icon) {
+        const label = icon.querySelector("span")?.innerText?.trim() || "icon";
+        const category = icon.dataset.category || "";
+        const onclickAttr = icon.getAttribute("onclick") || "";
+        const urlMatch = onclickAttr.match(/https?:\/\/[^')]+/);
+        const winMatch = onclickAttr.match(/openWindow\('([^']+)'\)/);
+        const target = urlMatch ? urlMatch[0] : (winMatch ? `window:${winMatch[1]}` : "");
+
+        sendLogEvent({ type: "click", label, category, target });
+        return;
+    }
+
+    const startLink = e.target.closest("#start-links a, .start-links a, #window-secret a");
+    if (startLink) {
+        sendLogEvent({
+            type: "click",
+            label: startLink.innerText.trim() || "link",
+            category: "link",
+            target: startLink.href || ""
+        });
     }
 });
 
@@ -225,25 +275,6 @@ if (notepadClearBtn && notepadTextarea) {
         showNotepadBanner("🧹 Cleared note!", 3000);
         sendNotepadActionToDiscord("Cleared", previousText);
     });
-}
-
-function logVisit() {
-    const payload = JSON.stringify({
-        path: window.location.pathname + window.location.search,
-        referrer: document.referrer || "direct"
-    });
-
-    if (navigator.sendBeacon) {
-        const blob = new Blob([payload], { type: "application/json" });
-        navigator.sendBeacon("/api/log", blob);
-    } else {
-        fetch("/api/log", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: payload,
-            keepalive: true
-        }).catch(() => {});
-    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
