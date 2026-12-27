@@ -227,11 +227,31 @@ if (notepadClearBtn && notepadTextarea) {
     });
 }
 
+function logVisit() {
+    const payload = JSON.stringify({
+        path: window.location.pathname + window.location.search,
+        referrer: document.referrer || "direct"
+    });
+
+    if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: "application/json" });
+        navigator.sendBeacon("/api/log", blob);
+    } else {
+        fetch("/api/log", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload,
+            keepalive: true
+        }).catch(() => {});
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     switchFolder('18plus');
     renderDailyMood();
     applyDoodleSlot(0);
     updateNotepadStats();
+    logVisit();
 });
 
 const avatarBtn = document.getElementById('user-avatar');
