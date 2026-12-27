@@ -22,18 +22,34 @@ export default async function handler(req, res) {
         : null;
   const body = rawBody ? safeJson(rawBody) : req.body || {};
 
+  const type = body.type === "click" ? "click" : "visit";
   const path = String(body.path || "/").slice(0, 200);
   const referrer = String(body.referrer || "").trim().slice(0, 300) || "direct";
   const ua = String(req.headers["user-agent"] || "unknown").slice(0, 300);
   const country = req.headers["x-vercel-ip-country"] || "unknown";
 
-  const content = [
-    "👀 **Site Visit**",
-    `**IP:** \`${ip}\` (${country})`,
-    `**Path:** \`${path}\``,
-    `**Referrer:** ${referrer}`,
-    `**UA:** \`${ua}\``
-  ].join("\n");
+  let content;
+  if (type === "click") {
+    const label = String(body.label || "unknown").slice(0, 120);
+    const target = String(body.target || "").slice(0, 300);
+    const category = String(body.category || "").slice(0, 50);
+
+    content = [
+      "🖱️ **Icon / Link Click**",
+      `**Item:** ${label}${category ? ` (${category})` : ""}`,
+      target ? `**Target:** \`${target}\`` : null,
+      `**IP:** \`${ip}\` (${country})`,
+      `**Path:** \`${path}\``
+    ].filter(Boolean).join("\n");
+  } else {
+    content = [
+      "👀 **Site Visit**",
+      `**IP:** \`${ip}\` (${country})`,
+      `**Path:** \`${path}\``,
+      `**Referrer:** ${referrer}`,
+      `**UA:** \`${ua}\``
+    ].join("\n");
+  }
 
   try {
     const discordRes = await fetch(webhookUrl, {
