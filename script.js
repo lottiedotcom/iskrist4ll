@@ -1,7 +1,6 @@
-// Easy daily mood config — update this line each day
+
 const DAILY_MOOD = "sleepy & cozy";
 
-// Easy doodle list — overwrite `recentdrawing.jpg` on GitHub, or add extra slots here
 const DOODLE_GALLERY = [
     { src: "recentdrawing.jpg", caption: "♡ recent doodle ♡" }
 ];
@@ -51,7 +50,7 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Analytics & Discord Logging (/api/log)
+
 function sendLogEvent(data) {
     const payload = JSON.stringify({
         path: window.location.pathname + window.location.search,
@@ -138,7 +137,6 @@ function switchFolder(folderName) {
     });
 }
 
-// Interactive Notepad: word count, Save/Clear/Copy, Discord webhook via /api/notify, secret visual themes
 const notepadWindow = document.getElementById('window-notepad');
 const notepadTextarea = document.getElementById('notepad-textarea');
 const notepadSecretToast = document.getElementById('notepad-secret-toast');
@@ -472,7 +470,7 @@ if (startAvatar) {
     });
 }
 
-// Clock & glitch easter egg
+
 const clock = document.getElementById('clock');
 const glitchTimes = ["00:00 AM", "3:33 AM", "10:21 AM"];
 let isGlitching = false;
