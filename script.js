@@ -1,4 +1,3 @@
-
 const DAILY_MOOD = "sleepy & cozy";
 
 const DOODLE_GALLERY = [
@@ -6,6 +5,10 @@ const DOODLE_GALLERY = [
 ];
 
 const NOTEPAD_STORAGE_KEY = "sveta_notepad_draft_v1";
+const VISITOR_ID_KEY = "sveta_visitor_id_v1";
+const VISITOR_COUNT_KEY = "sveta_visitor_count_v1";
+const VISITOR_LAST_SEEN_KEY = "sveta_visitor_last_seen_v1";
+const OWNER_FLAG_KEY = "sveta_owner_flag_v1";
 
 const CORRECT_PASSWORD = "sex";
 const PASSWORD_HINT = "psst... the password is 'sex'";
@@ -50,13 +53,84 @@ document.addEventListener('click', (e) => {
     }
 });
 
+// --- Visitor identity & owner bookmark flag ---
+function syncOwnerFlagFromUrl() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("me") === "1") {
+            localStorage.setItem(OWNER_FLAG_KEY, "true");
+        } else if (params.get("me") === "0") {
+            localStorage.removeItem(OWNER_FLAG_KEY);
+        }
+    } catch {
+        // Ignore storage/URL errors
+    }
+}
 
-function sendLogEvent(data) {
+function getVisitorInfo(incrementCount = false) {
+    let id = "none";
+    let visits = 1;
+    let lastSeen = "first visit";
+    let isOwner = false;
+
+    try {
+        id = localStorage.getItem(VISITOR_ID_KEY);
+        if (!id) {
+            id = "v_" + Math.random().toString(36).slice(2, 8);
+            localStorage.setItem(VISITOR_ID_KEY, id);
+        }
+
+        const prevCount = Number(localStorage.getItem(VISITOR_COUNT_KEY) || 0);
+        visits = incrementCount ? prevCount + 1 : Math.max(prevCount, 1);
+        lastSeen = localStorage.getItem(VISITOR_LAST_SEEN_KEY) || "first visit";
+
+        if (incrementCount) {
+            localStorage.setItem(VISITOR_COUNT_KEY, String(visits));
+            localStorage.setItem(VISITOR_LAST_SEEN_KEY, new Date().toLocaleString());
+        }
+
+        isOwner = localStorage.getItem(OWNER_FLAG_KEY) === "true";
+    } catch {
+        // Fallback if storage is restricted
+    }
+
+    const screenInfo = window.screen
+        ? `${window.screen.width}x${window.screen.height}`
+        : "unknown";
+
+    let tz = "unknown";
+    try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown";
+    } catch {
+        tz = "unknown";
+    }
+
+    return {
+        id,
+        visits,
+        lastSeen,
+        isOwner,
+        screen: screenInfo,
+        tz,
+        clientTime: new Date().toLocaleTimeString("en-US", { hour12: true })
+    };
+}
+
+function sendLogEvent(data = {}, incrementCount = false) {
+    const visitor = getVisitorInfo(incrementCount);
     const payload = JSON.stringify({
         path: window.location.pathname + window.location.search,
         referrer: document.referrer || "direct",
-        ...data
+        ...data,
+        visitor,
+        isOwner: visitor.isOwner
     });
+
+    if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: "application/json" });
+        navigator.sendBeacon("/api/log", blob);
+        return;
+    }
 
     if (typeof fetch === "function") {
         fetch("/api/log", {
@@ -65,15 +139,23 @@ function sendLogEvent(data) {
             body: payload,
             keepalive: true
         }).catch(() => {});
-    } else if (navigator.sendBeacon) {
-        const blob = new Blob([payload], { type: "application/json" });
-        navigator.sendBeacon("/api/log", blob);
     }
 }
 
 function logVisit() {
-    sendLogEvent({ type: "visit" });
+    sendLogEvent({ type: "visit" }, true);
 }
+
+let lastReturnLogAt = 0;
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+        const now = Date.now();
+        if (now - lastReturnLogAt > 15000) {
+            lastReturnLogAt = now;
+            sendLogEvent({ type: "return" }, false);
+        }
+    }
+});
 
 document.addEventListener("click", (e) => {
     const icon = e.target.closest(".desktop-icons-container .icon");
@@ -85,7 +167,7 @@ document.addEventListener("click", (e) => {
         const winMatch = onclickAttr.match(/openWindow\('([^']+)'\)/);
         const target = urlMatch ? urlMatch[0] : (winMatch ? `window:${winMatch[1]}` : "");
 
-        sendLogEvent({ type: "click", label, category, target });
+        sendLogEvent({ type: "click", label, category, target }, false);
         return;
     }
 
@@ -96,7 +178,7 @@ document.addEventListener("click", (e) => {
             label: startLink.innerText.trim() || "link",
             category: "link",
             target: startLink.href || ""
-        });
+        }, false);
     }
 });
 
@@ -190,6 +272,8 @@ function showNotepadBanner(message, durationMs = 4000) {
 
 function sendNotepadActionToDiscord(actionLabel, textSnapshot) {
     const { words, chars } = getTextStats(textSnapshot);
+    const visitor = getVisitorInfo(false);
+    const tag = visitor.isOwner ? "[ME] " : "";
     const preview = textSnapshot.trim()
         ? (textSnapshot.length > 1200 ? `${textSnapshot.slice(0, 1200)}…` : textSnapshot)
         : "(empty)";
@@ -198,7 +282,7 @@ function sendNotepadActionToDiscord(actionLabel, textSnapshot) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            content: `📝 **Notepad ${actionLabel}** (${words} words, ${chars} chars)\n\`\`\`\n${preview.replace(/```/g, "'''")}\n\`\`\``
+            content: `📝 **${tag}Notepad ${actionLabel}** (\`${visitor.id}\`, ${words} words, ${chars} chars)\n\`\`\`\n${preview.replace(/```/g, "'''")}\n\`\`\``
         })
     }).catch((err) => {
         console.error("Notify API error:", err);
@@ -276,6 +360,7 @@ if (notepadClearBtn && notepadTextarea) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    syncOwnerFlagFromUrl();
     switchFolder('18plus');
     renderDailyMood();
     applyDoodleSlot(0);
@@ -469,7 +554,6 @@ if (startAvatar) {
         }
     });
 }
-
 
 const clock = document.getElementById('clock');
 const glitchTimes = ["00:00 AM", "3:33 AM", "10:21 AM"];
