@@ -1,4 +1,4 @@
-const DAILY_MOOD = "sleepy & cozy";
+const DAILY_MOOD = "taking photos,,,,";
 
 const DOODLE_GALLERY = [
     { src: "recentdrawing.jpg", caption: "♡ recent doodle ♡" }
